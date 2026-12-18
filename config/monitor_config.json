@@ -1,5 +1,5 @@
 {
-  "schema_id": 1,
+  "schema_id": 2,
   "max_nodes": 64,
   "max_topics": 64,
   "nodes": [
@@ -13,7 +13,13 @@
       "type": "sensor_msgs/msg/Joy",
       "pubNode": "/udp_joy_node",
       "subNode": ["/drive_controller"],
-      "timeout_ms": 1000
+      "timeout_ms": 1000,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "history": "keep_last",
+        "depth": 10
+      }
     },
     {
       "id": 1,
@@ -21,7 +27,13 @@
       "type": "std_msgs/msg/UInt8",
       "pubNode": "/udp_joy_node",
       "subNode": ["/drive_controller"],
-      "timeout_ms": 0
+      "timeout_ms": 0,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "history": "keep_last",
+        "depth": 10
+      }
     }
   ]
 }
